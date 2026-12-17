@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  --em-bg: #F5F1E6;
+  --em-card: #FFFFFF;
+  --em-card-secondary: #E8F0E4;
+  --em-heading: #203B32;
+  --em-text: #43594B;
+  --em-muted: #718174;
+  --em-primary: #315B45;
+  --em-primary-text: #FFFFFF;
+  --em-accent: #F2A187;
+  --em-highlight: #A8DADC;
+  --em-border: #D8E2D5;
+
+  --em-input-bg: #FFFFFF;
+  --em-hover: #EEF4EB;
+  --em-info-bg: #EDF7F8;
+  --em-info-border: #A8DADC;
+  --em-info-text: #203B32;
+  --em-danger-bg: #FEF2F2;
+  --em-danger-border: #FECACA;
+  --em-danger-text: #B91C1C;
+  --em-chart-grid: #E2EAE0;
+  --em-chart-track: #E8F0E4;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --em-bg: #172A24;
+  --em-card: #233B32;
+  --em-card-secondary: #2D493C;
+  --em-heading: #F5F1E6;
+  --em-text: #D9E4D8;
+  --em-muted: #A8BBAA;
+  --em-primary: #C6E88A;
+  --em-primary-text: #20352A;
+  --em-accent: #FFAB91;
+  --em-highlight: #A8DADC;
+  --em-border: #3B5548;
+
+  --em-input-bg: #1C3129;
+  --em-hover: #2A463B;
+  --em-info-bg: #223E3B;
+  --em-info-border: #3B5548;
+  --em-info-text: #D9E4D8;
+  --em-danger-bg: #3D1F22;
+  --em-danger-border: #7F1D1D;
+  --em-danger-text: #FCA5A5;
+  --em-chart-grid: #334C40;
+  --em-chart-track: #2D493C;
+}
+
+@layer base {
+  * {
+    border-color: var(--em-border);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--em-bg);
+    color: var(--em-text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--em-heading);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--em-primary);
+    color: var(--em-primary-text);
+  }
+}
+
+/* REUSABLE EARTHMATE DESIGN CLASSES */
+
+.em-card {
+  background-color: var(--em-card);
+  border: 1px solid var(--em-border);
+  border-radius: 18px;
+}
+
+.em-card-secondary {
+  background-color: var(--em-card-secondary);
+  border: 1px solid var(--em-border);
+  border-radius: 16px;
+}
+
+.em-primary-button {
+  background-color: var(--em-primary);
+  color: var(--em-primary-text);
+  border-radius: 12px;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.em-primary-button:hover {
+  opacity: 0.9;
+}
+
+.em-accent {
+  color: var(--em-accent);
+}
+
+.em-highlight {
+  color: var(--em-highlight);
+}
+
+.em-muted {
+  color: var(--em-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-3px);
+  }
+}
+
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-sway {
+  animation: gentle-sway 4.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-float-soft {
+  animation: float-soft 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .animate-float-soft {
+    animation: none;
+  }
+}
